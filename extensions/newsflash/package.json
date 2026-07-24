@@ -1,0 +1,57 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "newsflash",
+  "title": "Newsflash",
+  "description": "Corroborated news events for your command bar — deduped across 260+ sources with confidence scores",
+  "icon": "icon.png",
+  "author": "zatmonkey",
+  "categories": [
+    "News"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "search-news",
+      "title": "Search News",
+      "subtitle": "Newsflash",
+      "description": "Search corroborated news events by keyword or meaning.",
+      "mode": "view"
+    },
+    {
+      "name": "top-stories",
+      "title": "Top Stories",
+      "subtitle": "Newsflash",
+      "description": "The most corroborated news events right now, filterable by category.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "apiKey",
+      "type": "password",
+      "title": "API Key",
+      "description": "Optional Newsflash API key (sent as a Bearer token). The extension works without a key on the free per-IP tier.",
+      "required": false
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.104.1",
+    "@raycast/utils": "^2.2.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.0.4",
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to the Raycast Store instead, use the following command:\\nnpm run publish\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
